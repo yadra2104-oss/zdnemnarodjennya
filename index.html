@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>З Днем народження, Тетяно Євгеніївно! 🎉</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;color:#3b1d64;overflow-x:hidden;
+background:linear-gradient(-45deg,#ffe5f1,#e5f0ff,#fff9d9,#e9ffe8,#f3e5ff);background-size:400% 400%;animation:bgshift 18s ease infinite}
+@keyframes bgshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes hue{to{background-position:300% 0}}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.balloon{position:absolute;bottom:-170px;border-radius:50% 50% 46% 54%/58% 58% 42% 42%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.08)}
+.balloon::before{content:'';position:absolute;top:100%;left:50%;width:2px;height:56px;background:rgba(90,60,120,.35);transform:translateX(-50%)}
+@keyframes riseA{0%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(-18px,-68vh) rotate(-3deg)}100%{transform:translate(-10px,-145vh) rotate(-2deg)}}
+@keyframes riseB{0%{transform:translate(0,0) rotate(2deg)}50%{transform:translate(18px,-68vh) rotate(3deg)}100%{transform:translate(10px,-145vh) rotate(2deg)}}
+.ticker{overflow:hidden;position:relative;z-index:5;background:linear-gradient(90deg,#7c4dff,#ff4081,#ff9100,#7c4dff);background-size:300% 100%;animation:hue 8s linear infinite;color:#fff;font-weight:700;padding:9px 0}
+.ticker-in{display:flex;width:max-content;animation:mar 22s linear infinite}
+.tk{white-space:nowrap;padding-right:60px}
+@keyframes mar{to{transform:translateX(-50%)}}
+.dash{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;padding:8px 18px;display:flex;gap:14px;z-index:70;box-shadow:0 8px 24px rgba(120,60,200,.25);font-weight:700;font-size:.92rem;white-space:nowrap}
+.dash b{color:#7c3aed}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) scale(.8);background:#4a1d96;color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:.25s;z-index:80;pointer-events:none;font-weight:700;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) scale(1)}
+.hero{position:relative;z-index:2;text-align:center;padding:44px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pre{font-weight:600;color:#8b5cf6;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#title{margin:0;font-size:clamp(1.9rem,5.5vw,3.4rem);font-weight:800;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+#title span{display:inline-block;animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) rotate(-4deg)}}
+.name{font-family:'Segoe Script','Brush Script MT',cursive;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.3;
+background:linear-gradient(90deg,#ff4081,#ff9100,#ffd740,#00c853,#40c4ff,#7c4dff,#ff4081);background-size:300% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite}
+.sub{max-width:560px;font-size:1.05rem;color:#5b3b8c;margin:0}
+.hero-img{width:min(300px,72vw);border-radius:28px;border:6px solid #fff;box-shadow:0 18px 40px rgba(124,77,255,.28);transform:rotate(-2deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+button{font-family:inherit;font-weight:700;font-size:1rem;color:#fff;background:linear-gradient(135deg,#ff6ec7,#7873f5);border:none;border-radius:999px;padding:13px 24px;cursor:pointer;box-shadow:0 8px 20px rgba(120,80,240,.35);transition:transform .15s}
+button:hover{transform:translateY(-3px) scale(1.04)}
+button:active{transform:scale(.94)}
+button.alt{background:linear-gradient(135deg,#43e97b,#38b2ac)}
+button.alt2{background:linear-gradient(135deg,#f6a23b,#fda085)}
+button.alt3{background:linear-gradient(135deg,#4facfe,#7c4dff)}
+button.alt4{background:linear-gradient(135deg,#f83600,#f9d423)}
+button.alt5{background:linear-gradient(135deg,#ff5f9e,#ff9ac1)}
+button.ghost{background:#f1e9ff;color:#6d28d9;box-shadow:none}
+.hint{font-size:.85rem;color:#8f7bb8;margin:4px 0 0}
+.section{position:relative;z-index:2;max-width:940px;margin:0 auto;padding:36px 16px;text-align:center}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 8px;color:#4a1d96}
+.sec-sub{color:#6b4fa0;margin:0 0 22px}
+.cake-wrap{position:relative;width:330px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.candles{display:flex;gap:20px;margin-bottom:-6px;z-index:3}
+.candle{position:relative;width:14px;height:46px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--cc,#ff6ec7) 6px 12px);cursor:pointer}
+.flame{position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:15px;height:22px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#fffde7,#ffd54f 45%,#ff8f00 78%,rgba(255,111,0,0));box-shadow:0 0 14px 5px rgba(255,170,60,.55);animation:flick .3s ease-in-out infinite alternate;transition:opacity .25s,transform .25s}
+@keyframes flick{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(.92)}}
+.smoke{position:absolute;top:-26px;left:50%;width:9px;height:9px;border-radius:50%;background:rgba(180,180,190,.85);opacity:0}
+.candle.off .flame{opacity:0;transform:translateX(-50%) scale(0)}
+.candle.off .smoke{animation:smoke 1.1s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(-50%,-36px) scale(1.8)}}
+.layer{position:relative;border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.layer::before{content:'';position:absolute;top:0;left:0;right:0;height:16px;background-image:radial-gradient(circle at 11px 0,#fff 9px,transparent 10px);background-size:22px 16px;background-repeat:repeat-x}
+.l1{width:150px;height:58px;background-color:#f472b6}
+.l2{width:220px;height:66px;background-color:#fbbf24}
+.l3{width:290px;height:74px;background-color:#6ee7b7}
+.plate{width:330px;height:22px;background:#fff;border-radius:50%;box-shadow:0 8px 18px rgba(0,0,0,.18);margin-top:-6px}
+#cake-msg{min-height:28px;font-weight:700;color:#d946ef;margin-top:10px}
+.flip{width:min(560px,92vw);height:380px;margin:0 auto;perspective:1200px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;box-shadow:0 16px 34px rgba(124,77,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.front{background:linear-gradient(135deg,#ff9a9e,#fad0c4 55%,#a18cd1);color:#fff}
+.front .big{font-size:4rem}
+.back{background:#fffdf7;transform:rotateY(180deg);color:#4a2a72;border:3px solid #ffd6e8}
+.back p{line-height:1.55;font-size:1rem;margin:0 0 8px}
+.rx{position:relative;max-width:620px;margin:0 auto;background:#fffdf3;border-radius:20px;padding:26px 28px;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.1);border:2px solid #ffe3ef}
+.rx h3{margin:0 0 12px;color:#e0447d}
+.rx ul{margin:0;padding:0;list-style:none}
+.rx li{padding:7px 0;border-bottom:1px dashed #f3d1e0}
+.rx li:last-child{border:none}
+.rx .small{font-size:.9rem;color:#7a6a8f;margin:12px 0 0}
+.stamp{position:absolute;top:14px;right:16px;transform:rotate(12deg);border:3px solid rgba(224,68,125,.75);color:rgba(224,68,125,.85);font-weight:800;padding:6px 10px;border-radius:10px;font-size:.8rem}
+#comp-text{min-height:64px;max-width:640px;margin:0 auto 18px;font-size:1.3rem;font-weight:800;color:#c026d3}
+.zoom{animation:zoomIn .4s}
+@keyframes zoomIn{from{transform:scale(.6);opacity:0}}
+.pop-area{position:relative;height:380px;max-width:640px;margin:0 auto;border-radius:24px;overflow:hidden;background:linear-gradient(#cfefff,#eefaff);user-select:none}
+.pballoon{position:absolute;bottom:-110px;width:56px;height:70px;cursor:pointer;animation:riseArea linear infinite}
+@keyframes riseArea{to{transform:translateY(-540px)}}
+.pb-in{position:relative;width:100%;height:100%;border-radius:50% 50% 46% 54%/58% 58% 42% 42%;transition:transform .25s,opacity .25s}
+.pb-in::after{content:'';position:absolute;top:100%;left:50%;width:2px;height:46px;background:rgba(90,60,120,.35);transform:translateX(-50%)}
+.pballoon.pop .pb-in{transform:scale(1.7);opacity:0}
+.gifts-row{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.gift{font-size:4.2rem;cursor:pointer;transition:transform .2s;line-height:1}
+.gift:hover{transform:scale(1.12) rotate(-4deg)}
+.gift.open{animation:giftjump .6s}
+@keyframes giftjump{30%{transform:translateY(-20px) scale(1.2)}60%{transform:translateY(0)}}
+.bouquet{position:relative;width:280px;height:320px;margin:0 auto 14px;user-select:none}
+.vase{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:6rem}
+.fl{position:absolute;font-size:2rem;animation:bloom .5s}
+@keyframes bloom{from{transform:scale(0)}}
+.fpal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{font-size:1.5rem;padding:8px 14px}
+.quiz{max-width:620px;margin:0 auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 30px rgba(0,0,0,.1);text-align:left}
+.qbtn{display:block;width:100%;margin:8px 0;background:#f5efff;color:#5b3b8c;text-align:left;font-weight:600;box-shadow:none;border:2px solid #e6d9ff}
+.qbtn.correct{background:#b9f6ca;border-color:#34a853;color:#14532d}
+.qbtn.wrong{background:#ffcdd2;border-color:#e53935;color:#7f1d1d}
+.qbtn:disabled{cursor:default;transform:none}
+#quiz-why{min-height:26px;font-weight:600;color:#7c3aed;margin:10px 0 4px}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:20px}
+.wcard{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.08);text-align:left;border-top:5px solid var(--wc,#ff6ec7);animation:zoomIn .4s}
+.wcard b{color:#6d28d9}
+.wcard p{margin:6px 0 0;font-size:.95rem;line-height:1.45;color:#4b3569}
+.wform{display:flex;flex-direction:column;gap:10px;max-width:480px;margin:0 auto}
+.wform input,.wform textarea{font-family:inherit;font-size:1rem;border-radius:14px;border:2px solid #e6d9ff;padding:10px 14px;outline:none}
+footer{position:relative;z-index:2;text-align:center;padding:30px 16px 110px;color:#7c5cae;font-weight:600}
+.overlay{position:fixed;inset:0;background:rgba(40,15,80,.5);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{background:#fff;border-radius:26px;max-width:520px;width:92%;padding:30px 26px;text-align:center;transform:scale(.7);transition:transform .3s}
+.overlay.show .modal{transform:scale(1)}
+#modal-title{font-size:1.5rem;font-weight:800;color:#7c3aed;margin-bottom:10px}
+#modal-text{font-size:1.05rem;line-height:1.55;color:#4b3569;margin-bottom:18px}
+.hfly{position:fixed;z-index:90;pointer-events:none;animation:hfly 1s ease-out forwards}
+@keyframes hfly{to{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+@media (max-width:560px){.btns button{padding:11px 16px;font-size:.9rem}.flip{height:430px}.dash{gap:10px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="ticker-in">
+<span class="tk">🎉 З ДНЕМ НАРОДЖЕННЯ, ТЕТЯНО ЄВГЕНІЇВНО! 🎂 ВИ — НАЙКРАЩИЙ МЕДИК І ВИКЛАДАЧ У СВІТІ! 💖 🌟  </span>
+<span class="tk">🎉 З ДНЕМ НАРОДЖЕННЯ, ТЕТЯНО ЄВГЕНІЇВНО! 🎂 ВИ — НАЙКРАЩИЙ МЕДИК І ВИКЛАДАЧ У СВІТІ! 💖 🌟  </span>
+</div></div>
+
+<canvas id="confetti"></canvas>
+<div id="balloons"></div>
+
+<header class="hero">
+  <div class="pre">🎈 Сьогодні найкращий день у році — бо народилися ВИ! 🎈</div>
+  <h1 id="title"></h1>
+  <div class="name">Тетяно Євгеніївно!</div>
+  <p class="sub">Медичному генію, викладачу від Бога та просто чудовій людині 🩺📚💖</p>
+  <img class="hero-img" src="doctor.png" alt="" onerror="this.remove()">
+  <div class="btns">
+    <button id="btn-confetti">🎊 Конфеті</button>
+    <button id="btn-music" class="alt">🎵 Музика</button>
+    <button id="btn-fire" class="alt4">🎆 Феєрверки</button>
+    <button id="btn-card" class="alt2">💌 Листівка</button>
+    <button id="btn-wish" class="alt3">🎁 Побажання</button>
+    <button id="btn-hug" class="alt5">🤗 Обіймати!</button>
+  </div>
+  <p class="hint">Клікніть будь-де — полетить конфеті! А нижче ще багато цікавого 👇</p>
+</header>
+
+<section class="section">
+  <h2>🎂 Торт зі свічками</h2>
+  <p class="sec-sub">Загадайте бажання і натискайте на свічки!</p>
+  <div class="cake-wrap">
+    <div class="candles">
+      <div class="candle" style="--cc:#ff6ec7"><div class="flame"></div><div class="smoke"></div></div>
+      <div class="candle" style="--cc:#40c4ff"><div class="flame"></div><div class="smoke"></div></div>
+      <div class="candle" style="--cc:#ffd740"><div class="flame"></div><div class="smoke"></div></div>
+      <div class="candle" style="--cc:#69f0ae"><div class="flame"></div><div class="smoke"></div></div>
+      <div class="candle" style="--cc:#b388ff"><div class="flame"></div><div class="smoke"></div></div>
+    </div>
+    <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="plate"></div>
+  </div>
+  <p>Залишилося свічок: <b id="lit">5</b> 🔥</p>
+  <div id="cake-msg"></div>
+  <button id="relight" style="display:none">🔥 Запалити знову</button>
+</section>
+
+<section class="section" id="card-sec">
+  <h2>💌 Святкова листівка</h2>
+  <p class="sec-sub">Натисніть, щоб відкрити</p>
+  <div class="flip" id="flip">
+    <div class="flip-inner">
+      <div class="flip-face front">
+        <div class="big">💌</div>
+        <h3 style="margin:12px 0 6px;font-size:1.5rem">Листівка для найкращої<br>Тетяни Євгеніївни</h3>
+        <p style="margin:0;opacity:.9">натисніть, щоб відкрити 👆</p>
+      </div>
+      <div class="flip-face back">
+        <h3 style="margin:0 0 10px;color:#e0447d">Дорога Тетяно Євгеніївно! 💐</h3>
+        <p>З Днем народження! Ви лікуєте тіло, надихаєте розум і зігріваєте серця. Хай доля повертає Вам усе добро сторицею!</p>
+        <p>Бажаємо здоров'я, вдячних студентів і пацієнтів, натхнення, затишку, любові та здійснення мрій! 🩺📚✨</p>
+        <p style="font-weight:700;margin:0">З любов'ю та вдячністю 💝</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>💖 Генератор компліментів</h2>
+  <div id="comp-text">Тут на вас чекає комплімент… 👇</div>
+  <button id="btn-comp" class="alt5">💖 Спіймати комплімент</button>
+</section>
+
+<section class="section">
+  <h2>🎈 Лопни кульку!</h2>
+  <p class="sec-sub">Кожна кулька ховає комплімент!</p>
+  <div class="pop-area" id="poparea"></div>
+</section>
+
+<section class="section">
+  <h2>🎁 Подарунки-сюрпризи</h2>
+  <div class="gifts-row">
+    <div class="gift"><span>🎁</span></div>
+    <div class="gift"><span>🎁</span></div>
+    <div class="gift"><span>🎁</span></div>
+    <div class="gift"><span>🎁</span></div>
+  </div>
+  <p style="margin-top:16px"><button id="btn-gifts-reset" class="ghost">🔄 Запакувати знову</button></p>
+</section>
+
+<section class="section">
+  <h2>💐 Зберіть букет</h2>
+  <p class="sec-sub">Обирайте квіти — і у вазу! 15 квітів = розкішний букет.</p>
+  <div class="fpal">
+    <button class="fbtn ghost" data-f="🌹">🌹</button>
+    <button class="fbtn ghost" data-f="🌷">🌷</button>
+    <button class="fbtn ghost" data-f="🌸"></button>
+    <button class="fbtn ghost" data-f="🌺"></button>
+    <button class="fbtn ghost" data-f="🌼">🌼</button>
+  </div>
+  <div class="bouquet" id="bq"><div class="vase">🏺</div></div>
+  <p>Квітів у букеті: <b id="bq-count">0</b></p>
+</section>
+
+<section class="section">
+  <h2>🩺 Рецепт на рік щастя</h2>
+  <div class="rx">
+    <div class="stamp">ЗАТВЕРДЖЕНО ♥</div>
+    <h3>℞ Рецепт на 365 днів щастя</h3>
+    <ul>
+      <li>😄 Сміх — 3 рази на день після їжі</li>
+      <li>🤗 Обійми — без обмежень</li>
+      <li>✈️ Подорожі — раз на сезон</li>
+      <li>☕ Ранкова кава в тиші — обов'язково!</li>
+      <li>🛌 Відпочинок — без почуття провини</li>
+    </ul>
+    <p class="small">Протипоказання: сум, робота в неділю 😉 Побічні ефекти: хронічна усмішка ✨</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎯 Весела вікторина</h2>
+  <div class="quiz" id="quiz-box"></div>
+  <p id="quiz-why"></p>
+  <button id="quiz-next" style="display:none"></button>
+</section>
+
+<section class="section">
+  <h2>🧱 Стіна привітань</h2>
+  <div class="wall" id="wall"></div>
+  <div class="wform">
+    <input id="w-name" placeholder="Ваше ім'я">
+    <textarea id="w-text" placeholder="Ваше привітання…"></textarea>
+    <button id="w-add" class="alt">💬 Додати привітання</button>
+  </div>
+</section>
+
+<footer>Зроблено з ❤️, 🩺 та  — спеціально для Вас • З Днем народження! 🎂</footer>
+
+<div class="dash">🤗 <b id="d-hugs">0</b> 💐 <b id="d-flowers">0</b> 🎈 <b id="d-popped">0</b> 🎁 <b id="d-gifts">0</b></div>
+<div id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div id="modal-title"></div>
+    <div id="modal-text"></div>
+    <button id="modal-more">🎲 Ще одне!</button>
+    <button id="modal-close" class="ghost">Закрити</button>
+  </div>
+</div>
+
+<script>
+function $(id){return document.getElementById(id);}
+function safe(fn){try{fn();}catch(e){if(window.console)console.warn(e);}}
+
+var C={hugs:0,flowers:0,popped:0,gifts:0};
+function updateDash(){$('d-hugs').textContent=C.hugs;$('d-flowers').textContent=C.flowers;$('d-popped').textContent=C.popped;$('d-gifts').textContent=C.gifts;}
+var toastT=null;
+function showToast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show');},2300);}
+
+var sfx=null;
+function getSfx(){if(!sfx){var AC=window.AudioContext||window.webkitAudioContext;sfx=new AC();}return sfx;}
+function note(f,t,d,type,vol){var a=getSfx(),o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.3,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05);}
+function sPop(){var a=getSfx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';
+o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(70,t+0.12);
+g.gain.setValueAtTime(0.4,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.2);}
+function sTada(){var a=getSfx(),t=a.currentTime,fq=[523.25,659.25,783.99,1046.5];for(var i=0;i<fq.length;i++){note(fq[i],t+i*0.09,0.25,'triangle',0.3);}}
+function sBoom(){var a=getSfx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';
+o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.4);
+g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.5);}
+function sDing(){var a=getSfx(),t=a.currentTime;note(880,t,0.15,'sine',0.25);note(1320,t+0.1,0.25,'sine',0.25);}
+
+var cvs=$('confetti'),cx=cvs.getContext('2d'),W,H;
+function resize(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+var COLORS=['#ff5252','#ffd740','#40c4ff','#69f0ae','#ff6ec7','#b388ff','#ffab40','#7c4dff'];
+var parts=[];
+function make(x,y){return{x:x,y:y,vx:(Math.random()-0.5)*10,vy:(Math.random()-0.8)*11,g:0.16+Math.random()*0.08,s:5+Math.random()*7,c:COLORS[Math.random()*COLORS.length|0],r:Math.random()*6.28,vr:(Math.random()-0.5)*0.32,sh:Math.random()<0.5?0:1,life:0};}
+function burst(x,y,n){n=n||70;for(var i=0;i<n;i++){parts.push(make(x,y));}if(parts.length>1500){parts.splice(0,parts.length-1500);}}
+function rain(n){n=n||160;for(var i=0;i<n;i++){var p=make(Math.random()*W,-20-Math.random()*H*0.4);p.vx=(Math.random()-0.5)*2.5;p.vy=1.5+Math.random()*3;p.g=0.05+Math.random()*0.05;parts.push(p);}}
+(function loop(){cx.clearRect(0,0,W,H);
+for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+var a=Math.max(0,1-p.life/260);
+if(p.y>H+30||a<=0){parts.splice(i,1);continue;}
+cx.save();cx.globalAlpha=a;cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+if(p.sh===0){cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66);}else{cx.beginPath();cx.arc(0,0,p.s/2,0,6.28);cx.fill();}
+cx.restore();}
+window.requestAnimationFrame(loop);})();
+rain(160);
+
+function hearts(x,y,n){n=n||10;var em=['💖','💗','❤️','💕','💝'];
+for(var i=0;i<n;i++){var s=document.createElement('span');s.className='hfly';s.textContent=em[Math.random()*em.length|0];
+s.style.left=x+'px';s.style.top=y+'px';s.style.fontSize=(14+Math.random()*16)+'px';
+s.style.setProperty('--dx',((Math.random()-0.5)*160)+'px');s.style.setProperty('--dy',(-(60+Math.random()*140))+'px');
+document.body.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),1100);}}
+
+safe(function(){
+var t=$('title'),text='З Днем народження,',colors=['#ff4081','#ff9100','#f9a825','#00c853','#2196f3','#7c4dff','#e91e63'];
+for(var i=0;i<text.length;i++){var s=document.createElement('span');var ch=text[i];
+if(ch===' '){s.innerHTML='&nbsp;';s.style.animation='none';}else{s.textContent=ch;s.style.color=colors[i%colors.length];s.style.animationDelay=(i*0.07)+'s';}
+t.appendChild(s);}});
+
+safe(function(){
+var box=$('balloons'),colors=['#ff6ec7','#ffd740','#40c4ff','#69f0ae','#b388ff','#ff8a80','#ffab40'];
+for(var i=0;i<12;i++){var b=document.createElement('div');b.className='balloon';var c=colors[i%colors.length];
+b.style.background='radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), '+c+' 50%)';
+b.style.left=(Math.random()*100)+'vw';
+var sc=0.7+Math.random()*0.5;b.style.width=(54*sc)+'px';b.style.height=(68*sc)+'px';
+var dur=13+Math.random()*11;b.style.animationDuration=dur+'s';b.style.animationDelay=(-Math.random()*dur)+'s';
+b.style.animationName=Math.random()<0.5?'riseA':'riseB';
+box.appendChild(b);}});
+
+document.addEventListener('click',function(e){
+if(e.target.closest('button, .candle, .flip, .overlay, .pballoon, .gift, .qbtn, input, textarea')){return;}
+burst(e.clientX,e.clientY,50);});
+
+$('btn-confetti').onclick=function(){burst(window.innerWidth/2,window.innerHeight*0.35,160);rain(120);};
+$('btn-fire').onclick=function(){var k=0;var iv=setInterval(function(){burst(Math.random()*W,H*(0.15+Math.random()*0.5),90);sBoom();k++;if(k>7){clearInterval(iv);}},380);showToast('🎆 Феєрверки на вашу честь!');};
+$('btn-hug').onclick=function(e){C.hugs++;updateDash();hearts(e.clientX||innerWidth/2,e.clientY||innerHeight/2,12);sDing();showToast('🤗 Обійміть доставлено! Рахунок: '+C.hugs);};
+
+var ac=null;
+$('btn-music').onclick=function(){var btn=this;
+if(ac){try{ac.close();}catch(e){}}
+var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+var seq=[[392,.35],[392,.35],[440,.7],[392,.7],[523.25,.7],[493.88,1.05],[392,.35],[392,.35],[440,.7],[392,.7],[587.33,.7],[523.25,1.05],[392,.35],[392,.35],[783.99,.7],[659.25,.7],[523.25,.7],[493.88,.7],[440,1.05],[698.46,.35],[698.46,.35],[659.25,.7],[523.25,.7],[587.33,.7],[523.25,1.35]];
+var t=ac.currentTime+0.06;
+for(var i=0;i<seq.length;i++){var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=seq[i][0];
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.04);g.gain.exponentialRampToValueAtTime(0.0001,t+seq[i][1]*0.92);
+o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+seq[i][1]);t+=seq[i][1];}
+btn.textContent='🎶 Грає…';btn.disabled=true;
+setTimeout(function(){btn.textContent='🎵 Музика';btn.disabled=false;},18000);};
+
+var wishes=[
+"🩺 Виписую рецепт: 365 днів щастя — приймати щоранку, запиваючи усмішкою!",
+"😄 Діагноз: хронічне щастя у гострій формі. Лікування не потрібне — насолоджуйтесь!",
+"📚 Нехай студенти відповідають без запинки, а зошити перевіряються самі!",
+"💓 Бажаю, щоб тиск був лише атмосферним, а пульс частішав тільки від радості!",
+"💰 Нехай зарплата зростає швидше, ніж температура при застуді!",
+"🌡️ Нехай рівень щастя в крові завжди буде вище за норму!",
+"🩹 Нехай усі проблеми гояться швидше, ніж подряпинки з пластиром!",
+"🎉 Офіційно дозволяю: їсти торт без почуття провини та спати довше за будильник!",
+"❤️ Дякуємо, що лікуєте тіло і надихаєте розум. Ви — найкраща!",
+"🏖️ Відпустки на морі, книжки в руці та жодних дзвінків по роботі!",
+"🍀 Хай удача ходить за вами на обхід і в аудиторію!",
+"🌸 Весни в душі, літа в серці й зими — лише в календарі відпусток!"];
+var last=-1;
+function showModal(title,text,more){$('modal-title').textContent=title;$('modal-text').innerHTML=text;$('modal-more').style.display=more?'inline-block':'none';$('overlay').classList.add('show');}
+function showWish(){var i;do{i=Math.random()*wishes.length|0;}while(i===last&&wishes.length>1);last=i;
+showModal('🎁 Побажання-сюрприз',wishes[i],true);burst(innerWidth/2,innerHeight/2,90);}
+$('btn-wish').onclick=showWish;
+$('modal-more').onclick=showWish;
+$('modal-close').onclick=function(){$('overlay').classList.remove('show');};
+$('overlay').addEventListener('click',function(e){if(e.target.id==='overlay'){$('overlay').classList.remove('show');}});
+
+$('btn-card').onclick=function(){$('card-sec').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('flip').classList.add('flipped');},600);};
+$('flip').onclick=function(){this.classList.toggle('flipped');
+if(this.classList.contains('flipped')){var r=this.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*0.3,80);}};
+
+safe(function(){
+var candles=document.querySelectorAll('.candle'),lit=candles.length;
+for(var i=0;i<candles.length;i++){(function(c){
+c.addEventListener('click',function(e){e.stopPropagation();
+if(c.classList.contains('off')){return;}
+c.classList.add('off');lit--;$('lit').textContent=lit;sPop();
+if(lit===0){$('cake-msg').textContent='🌟 Усі свічки задуті! Бажання обов’язково здійсниться! 🌟';
+$('relight').style.display='inline-block';rain(220);sTada();
+setTimeout(function(){showModal('🌟 Бажання загадано!','Нехай усе найкраще збудеться, Тетяно Євгеніївно! 🎂✨',false);},600);}});})(candles[i]);}
+$('relight').onclick=function(){lit=candles.length;for(var j=0;j<candles.length;j++){candles[j].classList.remove('off');}$('lit').textContent=lit;$('cake-msg').textContent='';this.style.display='none';};});
+
+var compliments=[
+"💖 Ваша усмішка лікує краще за будь-які ліки!",
+"🌟 Ви — промінчик, який зігріває всіх навколо!",
+"👑 Королева медицини та педагогіки!",
+"🦸‍♀️ Супергероїня без плаща, але зі стетоскопом!",
+"🌸 У вас живе сама доброта!",
+"🧠 Ваша мудрість — скарб для студентів!",
+"☀️ З вами навіть понеділок світить сонцем!",
+"💎 Ви — діамант нашого колективу!"];
+$('btn-comp').onclick=function(e){var t=compliments[Math.random()*compliments.length|0];
+var el=$('comp-text');el.textContent=t;el.classList.remove('zoom');void el.offsetWidth;el.classList.add('zoom');
+hearts(e.clientX,e.clientY,8);sDing();};
+
+safe(function(){
+var area=$('poparea'),cols=['#ff6ec7','#ffd740','#40c4ff','#69f0ae','#b388ff','#ff8a80'];
+function spawn(b){b.style.left=(5+Math.random()*85)+'%';var d=6+Math.random()*6;
+b.style.animationDuration=d+'s';b.style.animationDelay=(-Math.random()*d)+'s';}
+for(var i=0;i<6;i++){(function(){
+var b=document.createElement('div');b.className='pballoon';
+var inn=document.createElement('div');inn.className='pb-in';
+var c=cols[i%cols.length];
+inn.style.background='radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), '+c+' 50%)';
+b.appendChild(inn);spawn(b);
+b.addEventListener('click',function(e){e.stopPropagation();
+if(b.classList.contains('pop')){return;}
+b.classList.add('pop');sPop();C.popped++;updateDash();burst(e.clientX,e.clientY,40);
+showToast(compliments[Math.random()*compliments.length|0]);
+setTimeout(function(){b.classList.remove('pop');spawn(b);},350);});
+area.appendChild(b);})();}});
+
+var prizes=[{e:'☕',t:'Рік запасу ароматної кави!'},{e:'✈️',t:'Подорож у місце мрії!'},{e:'💆‍♀️',t:'День у спа — повний релакс!'},{e:'📚',t:'Колекція бестселерів!'},{e:'🍫',t:'Гора шоколаду!'},{e:'🌴',t:'Відпустка біля океану!'}];
+var gifts=document.querySelectorAll('.gift');
+for(var gi=0;gi<gifts.length;gi++){(function(g){
+g.addEventListener('click',function(e){e.stopPropagation();
+if(g.getAttribute('data-open')){return;}
+g.setAttribute('data-open','1');
+var p=prizes[Math.random()*prizes.length|0];
+g.querySelector('span').textContent=p.e;g.classList.add('open');
+C.gifts++;updateDash();sTada();showToast('🎁 '+p.t);burst(e.clientX,e.clientY,50);});})(gifts[gi]);}
+$('btn-gifts-reset').onclick=function(){for(var i=0;i<gifts.length;i++){gifts[i].removeAttribute('data-open');gifts[i].classList.remove('open');gifts[i].querySelector('span').textContent='🎁';}showToast('🎁 Подарунки знову запаковані!');};
+
+var fbtns=document.querySelectorAll('.fbtn');
+for(var fi=0;fi<fbtns.length;fi++){(function(b){
+b.addEventListener('click',function(e){e.stopPropagation();
+var f=document.createElement('span');f.className='fl';f.textContent=b.getAttribute('data-f');
+f.style.left=(8+Math.random()*78)+'%';f.style.top=(4+Math.random()*52)+'%';
+$('bq').appendChild(f);C.flowers++;$('bq-count').textContent=C.flowers;sPop();
+if(C.flowers===15){showToast('💐 Розкішний букет! Тетяна Євгеніївна у захваті!');sTada();burst(innerWidth/2,innerHeight/2,120);}});})(fbtns[fi]);}
+
+var quiz=[
+{q:"Що є найсильнішими «ліками» Тетяни Євгеніївни?",a:["😄 Усмішка і доброта","🧊 Лід","📏 Лінійка","🔇 Тиша"],c:0,why:"Правильно! Її усмішка лікує серця краще за пігулки!"},
+{q:"Яка норма рівня щастя у крові іменинниці?",a:["50%","100% і вище за норму!","Залежить від погоди","0%"],c:1,why:"Саме так! Рівень щастя завжди зашкалює!"},
+{q:"Скільки свічок має бути на торті?",a:["Як зірок на небі","Як днів у році","Завжди 18 — решта з досвіду! 🔥","Свічки заборонені"],c:2,why:"Точно! Завжди 18, а решта — безцінний досвід!"}];
+var qi=0,qs=0;
+function renderQ(){var q=quiz[qi];$('quiz-next').style.display='none';$('quiz-why').textContent='';
+var html='<h3 style="margin:0 0 10px;color:#4a1d96">Питання '+(qi+1)+'/'+quiz.length+': '+q.q+'</h3>';
+for(var i=0;i<q.a.length;i++){html+='<button class="qbtn" data-i="'+i+'">'+q.a[i]+'</button>';}
+$('quiz-box').innerHTML=html;
+var btns=document.querySelectorAll('.qbtn');
+for(var j=0;j<btns.length;j++){(function(b){
+b.onclick=function(ev){ev.stopPropagation();
+var idx=parseInt(b.getAttribute('data-i'),10);
+var all=document.querySelectorAll('.qbtn');
+for(var k=0;k<all.length;k++){all[k].disabled=true;if(parseInt(all[k].getAttribute('data-i'),10)===q.c){all[k].classList.add('correct');}}
+if(idx===q.c){qs++;}else{b.classList.add('wrong');}
+$('quiz-why').textContent=(idx===q.c?'✅ ':'😄 ')+q.why;
+$('quiz-next').style.display='inline-block';
+$('quiz-next').textContent=(qi===quiz.length-1)?'🏁 Результат':'➡️ Далі';};})(btns[j]);}}
+$('quiz-next').onclick=function(){qi++;
+if(qi<quiz.length){renderQ();}
+else{var t=qs===3?'🏆 Головний лікар свята!':qs===2?'🥇 Чудово!':'🎓 Гарний початок!';
+$('quiz-box').innerHTML='<h3 style="margin:0 0 8px;color:#4a1d96">Результат: '+qs+' з '+quiz.length+'</h3><p style="margin:0 0 14px;font-weight:700;color:#c026d3">'+t+'</p><button id="quiz-again" class="alt3">🔄 Ще раз</button>';
+$('quiz-why').textContent='';$('quiz-next').style.display='none';sTada();
+$('quiz-again').onclick=function(){qi=0;qs=0;renderQ();};}};
+renderQ();
+
+var wcols=['#ff6ec7','#40c4ff','#69f0ae','#ffab40','#b388ff'];
+function addWall(n,t){var d=document.createElement('div');d.className='wcard';
+d.style.setProperty('--wc',wcols[Math.random()*wcols.length|0]);
+var b=document.createElement('b');b.textContent=n;
+var p=document.createElement('p');p.textContent=t;
+d.appendChild(b);d.appendChild(p);$('wall').appendChild(d);}
+addWall('Від колег 💐','Дорога Тетяно Євгеніївно! Ви — серце нашого колективу. Дякуємо за професіоналізм і тепло!');
+addWall('Від студентів 📚','Ваші лекції — свято! Бажаємо натхнення і лише вдячних слухачів!');
+addWall('Від пацієнтів 🩺','Дякуємо за золоті руки і добре серце. Будьте завжди здорові!');
+$('w-add').onclick=function(){var n=$('w-name').value.trim()||'Гість свята',t=$('w-text').value.trim();
+if(!t){showToast('✍️ Спочатку напишіть привітання!');return;}
+addWall('Від: '+n,t);$('w-name').value='';$('w-text').value='';sTada();showToast('💬 Дякуємо за теплі слова!');burst(innerWidth/2,innerHeight*0.5,60);};
+updateDash();
+</script>
+</body>
+</html>
